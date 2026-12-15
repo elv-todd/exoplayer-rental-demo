@@ -88,3 +88,6 @@ libraries/decoder_iamf/src/main/jni/libiamf
 
 # MPEG-H decoder extension
 libraries/decoder_mpegh/src/main/jni/libmpegh
+
+# wv-license-log.py output
+wv-license.log

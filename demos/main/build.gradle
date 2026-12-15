@@ -98,28 +98,44 @@ apply plugin: 'com.google.android.gms.strict-version-matcher-plugin'
 // Eluvio sample list: the checked-in assets/*.exolist.json files contain ::TOKEN:: placeholders, never real tokens.
 // The token is filled in only in the merged assets under the build directory, so it can't be committed by accident.
 // It comes from -PeluvioToken=..., else eluvio.token in the (git-ignored) local.properties. See the root README.md.
-def eluvioToken = providers.gradleProperty('eluvioToken').orElse(providers.provider {
+def localProperty = { String name ->
     def props = new Properties()
     def file = rootProject.file('local.properties')
     if (file.exists()) {
         file.withInputStream { props.load(it) }
     }
-    return props.getProperty('eluvio.token', '')
+    return props.getProperty(name, '')
+}
+def eluvioToken = providers.gradleProperty('eluvioToken').orElse(providers.provider {
+    localProperty('eluvio.token')
 }).get().trim()
+// Optional, e.g. http://localhost:8099: send Widevine license requests through wv-license-log.py, which logs them.
+// Rewrites https://<host>/ks/wv/ to <proxy>/<host>/ks/wv/ in the built app only. See "Logging license traffic" in
+// the root README.md.
+def eluvioLicenseProxy = providers.gradleProperty('eluvioLicenseProxy').orElse(providers.provider {
+    localProperty('eluvio.licenseProxy')
+}).get().trim().replaceAll('/+$', '')
 
 tasks.withType(com.android.build.gradle.tasks.MergeSourceSetFolders).configureEach { task ->
     if (!(task.name ==~ /merge.*Assets/)) {
         return
     }
-    // Rerun the merge when the token changes.
+    // Rerun the merge when the token or proxy changes.
     task.inputs.property('eluvioToken', eluvioToken)
+    task.inputs.property('eluvioLicenseProxy', eluvioLicenseProxy)
     task.doLast {
         if (eluvioToken.isEmpty()) {
             logger.warn('WARNING: no Eluvio token set, so Eluvio samples will not play. Add eluvio.token=<token> to local.properties')
-            return
         }
         task.outputDir.get().asFileTree.matching { include '**/*.exolist.json' }.each { file ->
-            file.setText(file.getText('UTF-8').replace('::TOKEN::', eluvioToken), 'UTF-8')
+            def text = file.getText('UTF-8')
+            if (!eluvioToken.isEmpty()) {
+                text = text.replace('::TOKEN::', eluvioToken)
+            }
+            if (!eluvioLicenseProxy.isEmpty()) {
+                text = text.replaceAll('https://([^/"]+)/ks/wv/', java.util.regex.Matcher.quoteReplacement(eluvioLicenseProxy) + '/$1/ks/wv/')
+            }
+            file.setText(text, 'UTF-8')
         }
     }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets the app reach wv-license-log.py on localhost over plain HTTP (see the root README.md,
+     "Logging license traffic"). Release builds don't get this. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:networkSecurityConfig="@xml/network_security_config"/>
+</manifest>

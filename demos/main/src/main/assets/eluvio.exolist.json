@@ -7,7 +7,7 @@
         "name": "Tears of Steel hdr-3d copy - rental_test policy - iq__36ETt8yjnfYS54XSQpxHuC5WqEfa",
         "uri": "https://host-76-74-29-35.contentfabric.io/q/iq__36ETt8yjnfYS54XSQpxHuC5WqEfa/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
         "drm_scheme": "widevine",
-        "drm_license_uri": "https://host-76-74-29-35.contentfabric.io/ks/wv/?qhash=hq__fHDEUarjAcPD9LQQnkZndEgeziQjnbaA7ZdLqQWhda6VT8ck2fogLV7XJtHad14XRmZ1d3DVkpG&exo&authorization=::TOKEN::"
+        "drm_license_uri": "https://host-76-74-29-35.contentfabric.io/ks/wv/?qhash=hq__EhPMMdzWKV6UNLtv96TdDdaCFKAJb7nBeJ6i4HAT4kYE5GwijzfYEtErUjSqYLFx1RhN6C8t2Nt&exo&authorization=::TOKEN::"
       }
     ]
   },
