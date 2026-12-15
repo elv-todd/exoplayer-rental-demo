@@ -1,7 +1,7 @@
 
 # DRM rental demo
 
-## Set your token
+## Setup: set your token
 
 add your Eluvio authorization token to `local.properties` in the repo root,
 creating the file if it isn't there, via adding this line:
@@ -33,12 +33,23 @@ see Eluvio - DRM rental test (offline)
 - play it
 - click checked-arrow icon again to delete (and try again)
 
+
+## Important Note
+
+This implementation sends a Widevine license release for a deleted download,
+so the license server learns of the deletion.  **That is not stock exoplayer.**
+
+To remove it, comment out this line:
+```
+      releaseOfflineLicense(mediaItem, download);
+```
+
+
 ---
 
-buit atop AndroidX Media
+## Built atop AndroidX Media
 
-
-## AndroidX Media
+this is a fork of AndroidX Media
 
 AndroidX Media is a collection of libraries for implementing media use cases on
 Android, including local playback (via ExoPlayer), video editing (via Transformer) and media sessions.

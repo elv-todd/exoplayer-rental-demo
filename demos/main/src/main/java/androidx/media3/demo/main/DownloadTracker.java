@@ -114,6 +114,7 @@ public class DownloadTracker {
       FragmentManager fragmentManager, MediaItem mediaItem, RenderersFactory renderersFactory) {
     @Nullable Download download = downloads.get(checkNotNull(mediaItem.localConfiguration).uri);
     if (download != null && download.state != Download.STATE_FAILED) {
+      releaseOfflineLicense(mediaItem, download);
       DownloadService.sendRemoveDownload(
           context, DemoDownloadService.class, download.request.id, /* foreground= */ false);
     } else {
@@ -126,6 +127,34 @@ public class DownloadTracker {
               DownloadHelper.forMediaItem(context, mediaItem, renderersFactory, dataSourceFactory),
               mediaItem);
     }
+  }
+
+  // Sends a Widevine license release for a deleted download, so the license server learns of the deletion
+  private void releaseOfflineLicense(MediaItem mediaItem, Download download) {
+    @Nullable byte[] keySetId = download.request.keySetId;
+    @Nullable
+    MediaItem.DrmConfiguration drmConfiguration =
+        checkNotNull(mediaItem.localConfiguration).drmConfiguration;
+    if (keySetId == null || drmConfiguration == null) {
+      return;
+    }
+    new Thread(
+            () -> {
+              OfflineLicenseHelper helper =
+                  OfflineLicenseHelper.newWidevineInstance(
+                      drmConfiguration,
+                      dataSourceFactory,
+                      new DrmSessionEventListener.EventDispatcher());
+              try {
+                helper.releaseLicense(keySetId);
+                Log.i(TAG, "Offline license released");
+              } catch (DrmSession.DrmSessionException e) {
+                Log.w(TAG, "Offline license release failed", e);
+              } finally {
+                helper.release();
+              }
+            })
+        .start();
   }
 
   private void loadDownloads() {
