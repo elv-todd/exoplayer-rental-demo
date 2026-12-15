@@ -3,7 +3,8 @@
 
 ## Set your token
 
-Add your Eluvio authorization token to `local.properties` in the repo root (create the file if it isn't there):
+add your Eluvio authorization token to `local.properties` in the repo root,
+creating the file if it isn't there, via adding this line:
 
 ```
 eluvio.token=<token>
