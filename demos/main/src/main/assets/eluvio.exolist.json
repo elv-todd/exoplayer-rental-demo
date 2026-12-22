@@ -1,5 +1,15 @@
-
 [
+  {
+    "name": "Eluvio - License gate (dv3)",
+    "samples": [
+      {
+        "name": "paladin license DRM test - is_dynamic_policy - iq__2EvtrKS484na4dcyBciWuTX3nK1M",
+        "uri": "https://host-76-74-28-243.contentfabric.io/s/demov3/q/hq__SZB5AGfpHgx8XD9BP3Pf5fhuq2xqx2heiH8SDqYP6a2N5aSWK9mBNondATnqktHiuxTsQ6d3aDy/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
+        "drm_scheme": "widevine",
+        "drm_license_uri": "https://host-76-74-28-243.contentfabric.io/ks/wv/?qhash=hq__SZB5AGfpHgx8XD9BP3Pf5fhuq2xqx2heiH8SDqYP6a2N5aSWK9mBNondATnqktHiuxTsQ6d3aDy&exo&authorization=::TOKEN::"
+      }
+    ]
+  },
   {
     "name": "Eluvio - DRM rental test (offline)",
     "samples": [
@@ -61,11 +71,8 @@
         "name": "UHD (H265) HDR - Tears Of Steel S1 E2: Two - hdr-3d",
         "uri": "https://main.net955305.contentfabric.io/q/iq__49abDy6Qu6H6xefZYo3eSoUui49g/rep/playout/default/dash-clear/dash.mpd?authorization=::TOKEN::"
       }
-
-
     ]
   },
-
   {
     "name": "Eluvio - Widevine DASH HEVC",
     "samples": [
@@ -85,7 +92,7 @@
         "name": "UHD (H265) HDR - Demo Movie - Tears of Steel - hdr-3d",
         "uri": "https://main.net955305.contentfabric.io/q/iq__4SzkVjT6DCWFKp6ryuDzcVKHyum7/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
         "drm_scheme": "widevine",
-        "drm_license_uri":"https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__2PdhjC28P3rWqZ29BZjBevxvAohZvpoJKSYJW3BYMBMBQaCCtNohvwy5UF41PNKLD3KBK1L1V1jB"
+        "drm_license_uri": "https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__2PdhjC28P3rWqZ29BZjBevxvAohZvpoJKSYJW3BYMBMBQaCCtNohvwy5UF41PNKLD3KBK1L1V1jB"
       },
       {
         "name": "UHD (H265) SDR - Tears Of Steel S1 E1: One - sdr-3d",
@@ -103,14 +110,14 @@
         "name": "UHD (H265) SDR - Tears Of Steel S1 E2: Two - sdr-3d ",
         "uri": "https://main.net955305.contentfabric.io/q/iq__pnBY67DQihJtRicrfTnwbSjWt7v/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
         "drm_scheme": "widevine",
-        "drm_license_uri":"https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__2MwbgXxeUzuJDjFmGCBJPWn276KJej1ieyP4Wt12AjKVKJ8b3GFaAR2ZQ2ZncDJ5C8RiBAVdZ85a"
+        "drm_license_uri": "https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__2MwbgXxeUzuJDjFmGCBJPWn276KJej1ieyP4Wt12AjKVKJ8b3GFaAR2ZQ2ZncDJ5C8RiBAVdZ85a"
       },
-  {
-    "name": "UHD (H265) HDR - Tears Of Steel S1 E2: Two - hdr-3d",
-    "uri": "https://main.net955305.contentfabric.io/q/iq__49abDy6Qu6H6xefZYo3eSoUui49g/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
-    "drm_scheme": "widevine",
-    "drm_license_uri": "https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__fUvWiP3c7egiATkrwpKzcQ4pb7m2PK579WijHBU1qLYYrQGDmDTmjqBFUZP6N3UK1pMYB9wdYVx"
-  }
+      {
+        "name": "UHD (H265) HDR - Tears Of Steel S1 E2: Two - hdr-3d",
+        "uri": "https://main.net955305.contentfabric.io/q/iq__49abDy6Qu6H6xefZYo3eSoUui49g/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
+        "drm_scheme": "widevine",
+        "drm_license_uri": "https://host-154-14-240-130.contentfabric.io/ks/wv/?authorization=::TOKEN::&exo=1&qhash=hq__fUvWiP3c7egiATkrwpKzcQ4pb7m2PK579WijHBU1qLYYrQGDmDTmjqBFUZP6N3UK1pMYB9wdYVx"
+      }
     ]
   }
 ]
