@@ -54,6 +54,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         url = f"https://{host}/{rest}"
         now = datetime.datetime.now().strftime("%H:%M:%S")
         self.log(f"\n===== {now} POST {redact(url)} ({len(body)} bytes)\n--- request\n{decode(body)}")
+        self.log(f"--- request hex\n{body.hex()}")
 
         r = subprocess.run(
             ["curl", "-s", "-X", "POST", "--max-time", "30",
