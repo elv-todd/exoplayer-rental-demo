@@ -1,5 +1,16 @@
 [
   {
+    "name": "Eluvio - License gate (main, se2-001)",
+    "samples": [
+      {
+        "name": "[license gating test] Tears of Steel hdr-3d - is_dynamic_policy, vub 3D pass - iq__SybNC2pznEKfcW8kqbWo8ZNCdGN",
+        "uri": "https://host-76-74-29-2.contentfabric.io/s/main/q/hq__2XnFd4SmYnq2XTYkNPuUSKKaJojArNXaCKR6K3kN8a46zRbn9u7NCDUCP2QTBNDPVQic4E5f7SKk/rep/playout/default/dash-widevine/dash.mpd?authorization=::TOKEN::",
+        "drm_scheme": "widevine",
+        "drm_license_uri": "https://host-76-74-29-2.contentfabric.io/ks/wv/?qhash=hq__2XnFd4SmYnq2XTYkNPuUSKKaJojArNXaCKR6K3kN8a46zRbn9u7NCDUCP2QTBNDPVQic4E5f7SKk&exo&authorization=::TOKEN::"
+      }
+    ]
+  },
+  {
     "name": "Eluvio - License gate (dv3)",
     "samples": [
       {
